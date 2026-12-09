@@ -1,0 +1,197 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-navy: var(--navy);
+  --color-navy-deep: var(--navy-deep);
+  --color-cream: var(--cream);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Dra. Vanessa Gonçalves — modelo claro da referência: creme #f7f3ea,
+     azul-marinho #0a1430, dourado #d9b98a. Base clara, seções marinho. */
+  --radius: 0.875rem;
+  --background: oklch(0.96 0.01 90);
+  --foreground: oklch(0.17 0.03 260);
+  --card: oklch(0.99 0.005 90);
+  --card-foreground: oklch(0.17 0.03 260);
+  --popover: oklch(0.99 0.005 90);
+  --popover-foreground: oklch(0.17 0.03 260);
+  --primary: oklch(0.76 0.09 85);
+  --primary-glow: oklch(0.85 0.08 85);
+  --primary-foreground: oklch(0.17 0.03 260);
+  --secondary: oklch(0.93 0.015 90);
+  --secondary-foreground: oklch(0.17 0.03 260);
+  --muted: oklch(0.92 0.015 90);
+  --muted-foreground: oklch(0.45 0.02 260);
+  --accent: oklch(0.90 0.03 90);
+  --accent-foreground: oklch(0.17 0.03 260);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --success: oklch(0.55 0.14 155);
+  --border: oklch(0.76 0.09 85 / 30%);
+  --input: oklch(0.76 0.09 85 / 45%);
+  --ring: oklch(0.76 0.10 85);
+  --overlay: oklch(0.10 0.02 260);
+  --navy: oklch(0.17 0.03 260);
+  --navy-deep: oklch(0.12 0.02 260);
+  --cream: oklch(0.96 0.01 90);
+  --chart-1: oklch(0.76 0.10 85);
+  --chart-2: oklch(0.85 0.08 85);
+  --chart-3: oklch(0.60 0.08 85);
+  --chart-4: oklch(0.30 0.04 260);
+  --chart-5: oklch(0.70 0.05 90);
+  --sidebar: oklch(0.17 0.03 260);
+  --sidebar-foreground: oklch(0.96 0.01 90);
+  --sidebar-primary: oklch(0.76 0.10 85);
+  --sidebar-primary-foreground: oklch(0.17 0.03 260);
+  --sidebar-accent: oklch(0.24 0.03 260);
+  --sidebar-accent-foreground: oklch(0.96 0.01 90);
+  --sidebar-border: oklch(0.76 0.09 85 / 25%);
+  --sidebar-ring: oklch(0.76 0.10 85);
+
+  --gradient-gold: linear-gradient(135deg, oklch(0.86 0.10 90), oklch(0.78 0.12 90) 50%, var(--primary));
+  --gradient-fade: linear-gradient(180deg, oklch(0.10 0.02 260 / 30%) 0%, oklch(0.10 0.02 260 / 45%) 45%, oklch(0.12 0.02 260 / 88%) 100%);
+  --gradient-cream: radial-gradient(ellipse at top right, oklch(0.93 0.03 90), var(--background) 60%);
+  --shadow-gold: 0 18px 44px -18px color-mix(in oklab, var(--primary) 65%, transparent);
+  --shadow-card: 0 24px 50px -30px oklch(0.17 0.03 260 / 35%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@utility text-gold {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+@utility bg-gold {
+  background: var(--gradient-gold);
+}
+@utility bg-fade {
+  background: var(--gradient-fade);
+}
+@utility bg-cream {
+  background: var(--gradient-cream);
+}
+@utility gold-line {
+  border-color: color-mix(in oklab, var(--primary) 55%, transparent);
+}
+@utility shadow-gold {
+  box-shadow: var(--shadow-gold);
+}
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+@utility glass {
+  background: color-mix(in oklab, var(--card) 72%, transparent);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes ring {
+  0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--primary) 50%, transparent); }
+  100% { box-shadow: 0 0 0 14px transparent; }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@utility animate-rise {
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-pop {
+  animation: pop 0.35s ease;
+}
+@utility animate-ring {
+  animation: ring 0.7s ease-out;
+}
+@utility shimmer {
+  background-image: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 25%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 2.4s linear infinite;
+}
+@utility animate-marquee {
+  animation: marquee 36s linear infinite;
+}
+@utility animate-marquee-reverse {
+  animation: marquee 44s linear infinite reverse;
+}

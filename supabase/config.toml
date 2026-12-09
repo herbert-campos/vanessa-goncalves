@@ -1,0 +1,4 @@
+# Dra. Vanessa Gonçalves — projeto Supabase NOVO da Vanessa (projeto próprio, não reutilizar o de outro negócio).
+# TODO: substituir pelo project_id do projeto criado para a Vanessa
+# após `supabase link` / criação do projeto no dashboard.
+project_id = "vanessa-goncalves"
